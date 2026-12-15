@@ -20,11 +20,14 @@ version once the manifest here is updated.
 
 ## Updates
 
-Each manifest has `checkver` and `autoupdate`. To update one:
+Each manifest has `checkver` and `autoupdate`. To update one after a release:
 
 ```powershell
-scoop checkver unforgettableview
-scoop update unforgettableview
+scoop checkver -u unforgettableview
 ```
 
-or change `version`, `url` and `hash` by hand from the release notes and checksums.
+`checkver` reads the latest GitHub release, rewrites `version`, the download URL and the
+SHA-256 (taken from the release's `SHA256SUMS.txt`), and leaves the change in the working
+tree for review. Installed copies pick the new version up with `scoop update unforgettableview`.
+
+You can also edit `version`, `url` and `hash` by hand from the release notes and checksums.
