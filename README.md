@@ -2,6 +2,8 @@
 
 Scoop manifests for Windows applications by [iyesska](https://github.com/iyesska).
 
+[![CI](https://github.com/iyesska/scoop-bucket/actions/workflows/ci.yml/badge.svg)](https://github.com/iyesska/scoop-bucket/actions/workflows/ci.yml)
+
 ## Add the bucket
 
 ```powershell

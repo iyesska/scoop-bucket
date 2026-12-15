@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Validate every manifest against the Scoop schema
+        run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet jsonschema
+          curl -fsSL https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json -o schema.json
+          .venv/bin/python - <<'PY'
+          import json
+          import pathlib
+          import sys
+
+          import jsonschema
+
+          schema = json.loads(pathlib.Path("schema.json").read_text(encoding="utf-8"))
+          manifests = sorted(pathlib.Path("bucket").glob("*.json"))
+          if not manifests:
+              sys.exit("no manifests found under bucket/")
+          for path in manifests:
+              manifest = json.loads(path.read_text(encoding="utf-8"))
+              jsonschema.validate(manifest, schema)
+              print(f"{path}: ok ({manifest['version']})")
+          PY
